@@ -23,7 +23,12 @@ def load_dev_trace(path: str) -> list[dict]:
 
     Xem docs/GUIDE.md § CP1, docs/CONTRACTS.md § Tác vụ và trace.
     """
-    raise NotImplementedError("TODO T1: load_dev_trace")
+    import json
+    from pathlib import Path
+    rows = [json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines() if line.strip()]
+    if any(not isinstance(row, dict) or row.get("split") != "dev" for row in rows):
+        raise SplitError("Chỉ nhận trace dev")
+    return rows
 
 
 def cluster_failures(rows: list[dict], min_size: int = 3) -> list[Cluster]:
@@ -38,4 +43,25 @@ def cluster_failures(rows: list[dict], min_size: int = 3) -> list[Cluster]:
 
     Xem docs/GUIDE.md § CP1, docs/CONTRACTS.md § Hàm học viên.
     """
-    raise NotImplementedError("TODO T1: cluster_failures")
+    if min_size < 1:
+        raise ValueError("min_size phải dương")
+    if any(row.get("split") != "dev" for row in rows):
+        raise SplitError("Chỉ nhận trace dev")
+    groups = {}
+    for row in rows:
+        if row["passed"]:
+            continue
+        tags = row.get("failed_tags", [])
+        if not tags:
+            continue
+        key = row["family"] + ":" + tags[0]
+        group = groups.setdefault((row.get("config_hash"), key), {"ids": set(), "evidence": []})
+        group["ids"].add(row["task_id"])
+        for event in row.get("events", []):
+            if event.get("type") == "test_result":
+                evidence = {"task_id": row["task_id"], "split": "dev", "event": event.copy()}
+                if evidence not in group["evidence"]:
+                    group["evidence"].append(evidence)
+    return [Cluster(key, sorted(group["ids"]), sorted(group["evidence"], key=lambda e: e["task_id"]))
+            for (_, key), group in sorted(groups.items(), key=lambda item: str(item[0]))
+            if len(group["ids"]) >= min_size and len(group["evidence"]) >= 2]
