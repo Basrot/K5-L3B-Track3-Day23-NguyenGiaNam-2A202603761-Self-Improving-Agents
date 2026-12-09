@@ -46,3 +46,7 @@ Claude Code reported estimated `total_cost_usd=0.177989` with `costBasis=unknown
 All175 protected core files, including core reports, match their before-S4 SHA-256 values exactly. Core PREREG, candidate, trace, ledger, gate, snapshots and scores were not overwritten. Codex configured and validated the experiment; Claude Code CLI with the explicitly named NVIDIA model generated the diff. The local evaluator/guard/lock/gate and repeated hash checks were used for verification. No key is included in submitted artifacts.
 
 References: [OpenRouter integration](https://openrouter.ai/docs/cookbook/coding-agents/claude-code-integration), [Claude Code CLI reference](https://code.claude.com/docs/en/cli-reference).
+
+## Exact input-byte provenance
+
+Git normalizes text files to LF. `payload_original_bytes.base64` preserves the original input-file bytes whose SHA-256 is in the invocation record; decoding it reproduces that hash. `payload.json` is the readable LF-normalized view with identical parsed JSON content. Both hashes are recorded in summary.json, so checkout newline conversion cannot invalidate the input audit.

@@ -102,5 +102,12 @@
     "Claude Code CLI ran with an NVIDIA model via OpenRouter, not an Anthropic Claude model. Instructor determines whether this backend meets the intended S4 interpretation.",
     "The local paired mock gate does not demonstrate live model improvement.",
     "The CLI reports an unknown-basis price estimate; OpenRouter account usage stayed0USD. Both are preserved without treating the CLI estimate as an invoice."
-  ]
+  ],
+  "input_byte_provenance": {
+    "original_bytes_base64": "payload_original_bytes.base64",
+    "original_sha256": "4d437929b7fe2b4d6c1736eef136fd8a185a5b078a9cdb37006c59c52100720f",
+    "display_file": "payload.json",
+    "display_sha256_lf": "1093f5f69179372604ba73388adecefa095a7f754ee92e42bdb5cdb181d7c603",
+    "explanation": "Git enforces LF for text. The base64 archive preserves the exact pre-invocation input-file bytes; JSON contents of the normalized display are identical."
+  }
 }
