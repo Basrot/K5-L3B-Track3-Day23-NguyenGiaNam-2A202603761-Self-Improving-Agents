@@ -5,7 +5,7 @@
 | Mục | Ghi nhận |
 |---|---|
 | Mode và model thực dùng | _(điền)_ |
-| Lý do chọn ngưỡng trước val | _(điền)_ |
+| Lý do chọn ngưỡng trước val | Chọn trước val: tăng ròng ít nhất 4/40 (+10 pp), tối đa 2 bài hỏng, không hồi quy protected/critical, token tăng tối đa 20%. Báo p và CI nhưng không dùng significance làm điều kiện vì mẫu nhỏ; giữ alpha 0,10 để diễn giải. |
 | Có dùng ứng viên mẫu hoặc sửa tay không | _(điền)_ |
 
 ## Bảng từ bằng chứng
