@@ -48,8 +48,10 @@ def check_integrity(base: list[dict], cand: list[dict], lock: dict) -> None:
                 if any(row.get(key) != value for key, value in checks.items()):
                     raise EvidenceError("Metadata hoặc thứ tự cặp khác khóa")
                 calls = row["usage"]["call_ids"]
-                if not isinstance(calls, list) or not 1 <= len(calls) <= 3 or len(set(calls)) != len(calls):
+                if not isinstance(calls, list) or not 1 <= len(calls) <= 3 or any(not isinstance(call, str) or not call.strip() for call in calls) or len(set(calls)) != len(calls):
                     raise EvidenceError("usage.call_ids không hợp lệ")
+                if any(not isinstance(row[key], str) or not row[key].strip() for key in ("run_id", "model")):
+                    raise EvidenceError("Định danh lượt đo hoặc model không hợp lệ")
                 conditions.add(tuple(row[key] for key in ("mode", "model", "seed", "run_id")))
         if len(conditions) != 1:
             raise EvidenceError("Điều kiện đo không đồng nhất")

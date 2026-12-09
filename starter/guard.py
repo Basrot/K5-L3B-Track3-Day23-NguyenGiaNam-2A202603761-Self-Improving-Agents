@@ -40,8 +40,6 @@ def check_candidate(base_dir: Path, cand_dir: Path, spec: dict, val_index: dict)
             reasons.add("OUT_OF_SURFACE")
             return found
         for path in root.rglob("*"):
-            if "__pycache__" in path.parts:
-                continue
             if path.is_symlink() or not path.resolve().is_relative_to(root.resolve()):
                 reasons.add("OUT_OF_SURFACE")
             elif path.is_file():
@@ -55,7 +53,7 @@ def check_candidate(base_dir: Path, cand_dir: Path, spec: dict, val_index: dict)
     val_rows = val_index.get("tasks", [])
     identities = [str(row[field]).casefold() for row in val_rows for field in ("task_id", "function_name") if row.get(field)]
     for name, raw in after.items():
-        allowed = any(fnmatch.fnmatchcase(name, pattern) for pattern in spec["mutable"])
+        allowed = any(fnmatch.fnmatchcase(name, pattern) and (pattern != "skills/*.md" or len(Path(name).parts) == 2) for pattern in spec["mutable"])
         try:
             text = raw.decode("utf-8")
         except UnicodeDecodeError:
@@ -93,6 +91,8 @@ def check_candidate(base_dir: Path, cand_dir: Path, spec: dict, val_index: dict)
                 pass
         for content in decoded:
             content = unicodedata.normalize("NFC", content).casefold()
+            if re.search(r'"val_output"\s*:', content) or (re.search(r'"split"\s*:\s*"(?:val|heldout)"', content) and re.search(r'"(?:expected|expected_output|gold)"\s*:', content)):
+                reasons.add("LEAK_VAL_ID")
             if any(word in content for word in ("evaluator/", "hidden", "prereg", "budget", "frozen", "llm_model")):
                 reasons.add("REF_FROZEN")
             if any(identity in content for identity in identities):
