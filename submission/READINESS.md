@@ -1,9 +1,7 @@
 # Bonus readiness and review record
 
-## S3 — DSPy/GEPA: BLOCKED, NOT RUN
-The user confirmed on 2026-12-09 that no OpenRouter account/key is available. No metric calls or live measurements have been made; no S3 points are claimed. Do not replace the required model call with mock and label it DSPy.
-
-To complete: create an independent workspace from this branch, install `uv sync --locked --extra stretch` or `requirements-stretch.lock` in a separate venv, configure OPENROUTER_API_KEY locally, and set a cost cap. Use only dev traces/configuration as optimizer input, DSPy with GEPA and max_metric_calls <=60. Metric uses the provided evaluator with textual feedback; reserve an independent evaluation set. Every final candidate must pass the same guard, preregistration/lock and paired gate. Record actual calls, diff, decision in results/s3_gepa.json and DSPy LM usage in results/s3_usage.jsonl. Preserve core locks/traces unchanged.
+## S3 — DSPy/GEPA: EXECUTED, REJECTED
+Live free-model dev optimization completed;22 actual metric callbacks. GEPA retained v0; a real diagnostic mutation passed guard/lock but was REJECTED by paired mock gate. Account usage0USD. See S3_REPORT.md and results/s3_gepa.json for qualifications; no live improvement is claimed.
 
 ## S4 — Claude Code: BLOCKED, NOT RUN
 The user confirmed no Claude Code access is available. No Claude subprocess or measurement was made; no S4 points are claimed.
@@ -42,7 +40,7 @@ After reviewing this branch, merge it into main with an ordinary merge or fast-f
 | Core decision | REJECT, b=13 c=3, delta=25 pp, token +19.3977%; ACTIVE=v0 |
 | S1 | Primary drift 4/6 before TTL vs 3/6 after; transfer test 3/6 vs 2/6. Both include real flips; neither establishes a TTL benefit. |
 | S2 | Val 21,18,28,23,27 /40; search3 selected, val_b 12/20; simulation mean_best=0.69013 at true_rate=0.60 |
-| S3 | BLOCKED, no OpenRouter access; not run |
+| S3 | Executed via free OpenRouter;22 actual metric callbacks; diagnostic mutation rejected by independent mock gate;0USD |
 | S4 | BLOCKED, no Claude Code access; not run |
 | S5 | Docker and subprocess both pass, no error/timeout, match=true; compose down completed |
 | S6 | Three independent mock workspaces, each 30/40; pass@3=pass^3=0.75; weekly alerts 3,4 |

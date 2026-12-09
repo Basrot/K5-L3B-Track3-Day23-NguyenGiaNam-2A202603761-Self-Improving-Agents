@@ -1,0 +1,24 @@
+{
+  "candidates": [
+    {
+      "index": 0,
+      "instructions": "Repair the reported Python function. Preserve the function name and signature.\nReturn exactly one fenced python block containing the complete replacement function.\nPrefer a small repair which preserves the issue's contract and existing behavior.\nRead the issue, source, and visible example carefully before writing the function.\nReview boundary conditions, value types, and the result order when relevant.\nPagination must return empty past the end. Convert timestamps with timezone to UTC.\nUse Decimal and ROUND_HALF_UP for money. Normalize names with NFC and casefold.\nKeep explicit None distinct from a missing key when combining settings.\nCheck that the repair addresses the cause in the report and preserves its other stated expectations.",
+      "score": 0.0
+    }
+  ],
+  "dev_validation_ids": [
+    "dev-dedupe-0ca8583033",
+    "dev-chunk-5a0b7d48d0"
+  ],
+  "gepa_total_metric_calls": 8,
+  "max_metric_calls": 8,
+  "metric_calls": 11,
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "selected": null,
+  "selection_rule": "highest dev score among changed instruction candidates; ties lowest index",
+  "status": "optimized",
+  "train_ids": [
+    "dev-chunk-50ce085b3a",
+    "dev-moving-average-67f4d2b7bd"
+  ]
+}

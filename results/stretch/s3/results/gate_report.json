@@ -1,0 +1,75 @@
+{
+  "base_hash": "964ede15b100d6215f1234a16d2165c93deacaf6119de153417ed8f2e63e973c",
+  "cand_hash": "45649b19936ac5ade86e9605c25810b1a16df9d2d9b195d1eaae89f875c67e4b",
+  "decision": "REJECT",
+  "exit_code": 1,
+  "lock_hash": "ea20204706e88a7e7ed4aaf7f49c8d0cb193e449af319063a57d15ad22a4a76f",
+  "prereg_hash": "bc36f1224f4aef95bcb91edd1280ad5fb0d11705844737b6233e838aba30abee",
+  "reasons": [
+    "Tăng ròng dưới min_net_gain",
+    "Số bài bị hỏng vượt max_broken",
+    "Hồi quy protected vượt max_protected_broken"
+  ],
+  "stats": {
+    "b": 3,
+    "base_tokens_per_task": 466.55,
+    "c": 4,
+    "c_protected": 1,
+    "cand_tokens_per_task": 534.825,
+    "ci_pp": [
+      -12.5,
+      7.5
+    ],
+    "critical": 0,
+    "delta_pp": -2.5,
+    "flips": [
+      {
+        "direction": "c",
+        "family": "merge_config",
+        "protected": false,
+        "task_id": "val-merge-config-42f448b180"
+      },
+      {
+        "direction": "c",
+        "family": "merge_config",
+        "protected": false,
+        "task_id": "val-merge-config-49cb7a0c98"
+      },
+      {
+        "direction": "b",
+        "family": "normalize_name",
+        "protected": false,
+        "task_id": "val-normalize-name-9e8f1ddaab"
+      },
+      {
+        "direction": "c",
+        "family": "normalize_name",
+        "protected": false,
+        "task_id": "val-normalize-name-af7c3eb6af"
+      },
+      {
+        "direction": "b",
+        "family": "paginate",
+        "protected": false,
+        "task_id": "val-paginate-2f5a39369a"
+      },
+      {
+        "direction": "c",
+        "family": "round_money",
+        "protected": true,
+        "task_id": "val-round-money-1df8f3af68"
+      },
+      {
+        "direction": "b",
+        "family": "round_money",
+        "protected": false,
+        "task_id": "val-round-money-a9c0827bec"
+      }
+    ],
+    "n": 40,
+    "n00": 17,
+    "n11": 16,
+    "p_value": 1.0,
+    "token_increase_pct": 14.634015646768836
+  }
+}
