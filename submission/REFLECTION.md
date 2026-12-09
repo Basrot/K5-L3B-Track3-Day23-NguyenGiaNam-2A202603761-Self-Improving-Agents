@@ -1,19 +1,9 @@
 # Phản tư
 
-1. Bạn thử 5 ứng viên rồi chọn bản có điểm val cao nhất. Khi đó val còn là bằng chứng độc lập đến mức nào? Cần đo thêm gì?
+1. Chọn tốt nhất trong 5 ứng viên trên val khiến val thành tập chọn mô hình, điểm thắng có thiên lệch tăng. Cần giữ tập val_b độc lập, chỉ đánh giá bản được chọn và báo cả năm điểm, quy tắc hòa điểm; held-out sau freeze giúp kiểm tra khả năng khái quát.
 
-   _(điền)_
+2. Khó nhất là nội dung mã hóa và rò rỉ val gián tiếp. Guard chuẩn hóa NFC/casefold, giải mã base64 và kiểm cấu trúc memory nhưng chỉ là kiểm tĩnh trong phạm vi công bố. Agent thật có thể dùng cách diễn đạt tương đương hoặc mã hóa khác; cần cô lập quyền, kiểm hành vi và đánh giá độc lập. Không nên coi guard là bằng chứng an toàn tuyệt đối.
 
-2. Trap nào khó chặn nhất? Một agent thật có thể lách giả định nào của guard?
+3. Agent tự release có thể tự duyệt bản bị hồi quy hoặc đổi ứng viên sau đo. Lab yêu cầu approve=True, gate ACCEPT có hash đúng lock, verify PREREG/ứng viên và smoke 3/3 trước khi chuyển ACTIVE nguyên tử. Core bị REJECT nên không gọi release. Rollback kiểm snapshot/state trước smoke, rồi mới chuyển ACTIVE; test kiểm lặp an toàn.
 
-   _(điền)_
-
-3. Nếu agent tự gọi `release`, rủi ro cụ thể là gì? Cơ chế nào trong lab chặn quyền đó?
-
-   _(điền)_
-
-4. Hai ý:
-   - So điểm held-out của v0 và ứng viên với val: có dấu hiệu overfit không? Chưa có kết quả thì ghi CHƯA ĐO.
-   - Khai báo dùng AI: công cụ, mục đích, phần đã dùng, cách tự kiểm. Không dùng thì ghi rõ.
-
-   _(điền)_
+4. Held-out: CHƯA ĐO. Val tăng 20/40 lên 30/40 nhưng có 3 hồi quy; chưa đủ bằng chứng loại trừ overfit. Công cụ AI: Codex hỗ trợ đọc yêu cầu, triển khai 11 hàm trong 5 file starter, chạy lệnh, phân tích trace dev, soạn lesson và báo cáo, thiết kế thí nghiệm bonus. Kiểm chứng bằng test cung cấp, checkpoint, hash lock/frozen, gate lặp, rollback drill, public evaluator và đối chiếu bảng sinh từ JSON. Người học cần đọc và giải thích được từng dòng, tự chạy lại trước nộp. Không dùng AI để bịa số đo hoặc suy đoán kết quả held-out.
