@@ -9,7 +9,7 @@ Fresh Linux suite: 74/74 passed. Public evaluator: 85/85 automatic points; no ru
 - S1: both recorded before/after scores match traces. Expiry lowered performance; no benefit claim.
 - S2: five val scores and selected candidate match traces; selected search3 scores12/20 on independent val_b.
 - S3: live free-model DSPy/GEPA,22 actual metric callbacks, no retained improvement. A real diagnostic mutation passed guard/lock and was rejected by paired mock gate. No live improvement or guaranteed bonus points claimed.
-- S4: not run without Claude Code access; no points claimed.
+- S4: subsequently executed official Claude Code CLI2.1.337 via OpenRouter with nvidia/nemotron-3.5-lightning:free. Guard PASS, diagnostic mock gate REJECT (20/40→21/40, gain1<4). Provider0USD. Non-Anthropic backend and unknown CLI cost estimate disclosed; instructor determines awarded points.
 - S5: recorded Docker/subprocess results agree, match=true.
 - S6: three independent mock runs match stored task matrix; pass@3=pass^3=75%. No live variability claim.
 

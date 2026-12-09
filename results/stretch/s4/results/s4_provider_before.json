@@ -1,0 +1,13 @@
+{
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "pricing": {
+    "prompt": "0",
+    "completion": "0"
+  },
+  "account_usage_usd": 0,
+  "free_quota": {
+    "used": 32,
+    "limit": 50,
+    "remaining": 18
+  }
+}

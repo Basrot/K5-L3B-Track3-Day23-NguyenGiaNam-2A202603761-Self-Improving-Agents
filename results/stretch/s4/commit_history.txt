@@ -1,0 +1,3 @@
+a80b28f16d30cc4a5826bc065562fa35cdbd0cd0 S4: preregister isolated Claude Code experiment
+6d184f0615c0ab0c6197c8fccd5d48b9be8a1012 S4: lock Claude Code free-provider proposal before val
+28f97de83bdcfe86c9c20f3ff47b648ab2c2d889 S4: record paired mock gate and provider accounting

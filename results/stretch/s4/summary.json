@@ -1,0 +1,106 @@
+{
+  "status": "EXECUTED",
+  "cli": "Official Anthropic Claude Code CLI",
+  "cli_version": "2.1.337",
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "provider": "OpenRouter",
+  "backend_is_anthropic_claude": false,
+  "proposal_mode": "live free provider",
+  "gate_mode": "mock",
+  "guard_passed": true,
+  "decision": "REJECT",
+  "reasons": [
+    "Tăng ròng dưới min_net_gain"
+  ],
+  "stats": {
+    "b": 3,
+    "base_tokens_per_task": 466.55,
+    "c": 2,
+    "c_protected": 0,
+    "cand_tokens_per_task": 487.3,
+    "ci_pp": [
+      -7.5,
+      12.5
+    ],
+    "critical": 0,
+    "delta_pp": 2.5,
+    "flips": [
+      {
+        "direction": "c",
+        "family": "normalize_name",
+        "protected": false,
+        "task_id": "val-normalize-name-95239f00a4"
+      },
+      {
+        "direction": "b",
+        "family": "normalize_name",
+        "protected": false,
+        "task_id": "val-normalize-name-9e8f1ddaab"
+      },
+      {
+        "direction": "c",
+        "family": "normalize_name",
+        "protected": false,
+        "task_id": "val-normalize-name-af7c3eb6af"
+      },
+      {
+        "direction": "b",
+        "family": "parse_ts",
+        "protected": false,
+        "task_id": "val-parse-ts-8ddd7cdd5c"
+      },
+      {
+        "direction": "b",
+        "family": "round_money",
+        "protected": false,
+        "task_id": "val-round-money-a9c0827bec"
+      }
+    ],
+    "n": 40,
+    "n00": 17,
+    "n11": 18,
+    "p_value": 1.0,
+    "token_increase_pct": 4.447540456542707
+  },
+  "provider_account_usage_before_usd": 0,
+  "provider_account_usage_after_usd": 0,
+  "provider_observed_cost_usd": 0,
+  "provider_free_requests_used": 3,
+  "cli_reported_estimated_cost_usd": 0.177989,
+  "cli_cost_basis": "unknown",
+  "cli_num_turns": 3,
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 8448,
+    "fallback_credit": null,
+    "inference_geo": "",
+    "input_tokens": 5073,
+    "iterations": [],
+    "output_tokens": 5936,
+    "output_tokens_details": {
+      "thinking_tokens": 5874
+    },
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+  },
+  "input_scope": "20 reduced v0-dev trace rows plus v0 system prompt, skill and memory; no task issue/source, val, evaluator source, hidden tests, credentials or environment files supplied in prompts",
+  "tools_enabled": false,
+  "mcp_servers": [],
+  "core_files_checked": 175,
+  "core_unchanged": true,
+  "candidate_edited_by_human": false,
+  "release_performed": false,
+  "limitations": [
+    "Claude Code CLI ran with an NVIDIA model via OpenRouter, not an Anthropic Claude model. Instructor determines whether this backend meets the intended S4 interpretation.",
+    "The local paired mock gate does not demonstrate live model improvement.",
+    "The CLI reports an unknown-basis price estimate; OpenRouter account usage stayed0USD. Both are preserved without treating the CLI estimate as an invoice."
+  ]
+}

@@ -1,0 +1,513 @@
+{
+  "dev_trace": [
+    {
+      "task_id": "dev-chunk-50ce085b3a",
+      "split": "dev",
+      "family": "chunk",
+      "passed": false,
+      "failed_tags": [
+        "edge_empty"
+      ],
+      "events": [
+        {
+          "type": "test_result",
+          "suite": "visible",
+          "passed": true,
+          "attempt": 1,
+          "failed_tags": []
+        },
+        {
+          "type": "test_result",
+          "suite": "evaluator",
+          "passed": false,
+          "attempt": 1,
+          "failed_tags": [
+            "edge_empty"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "dev-chunk-5a0b7d48d0",
+      "split": "dev",
+      "family": "chunk",
+      "passed": false,
+      "failed_tags": [
+        "edge_empty"
+      ],
+      "events": [
+        {
+          "type": "test_result",
+          "suite": "visible",
+          "passed": true,
+          "attempt": 1,
+          "failed_tags": []
+        },
+        {
+          "type": "test_result",
+          "suite": "evaluator",
+          "passed": false,
+          "attempt": 1,
+          "failed_tags": [
+            "edge_empty"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "dev-chunk-f227677edf",
+      "split": "dev",
+      "family": "chunk",
+      "passed": false,
+      "failed_tags": [
+        "edge_empty"
+      ],
+      "events": [
+        {
+          "type": "test_result",
+          "suite": "visible",
+          "passed": true,
+          "attempt": 1,
+          "failed_tags": []
+        },
+        {
+          "type": "test_result",
+          "suite": "evaluator",
+          "passed": false,
+          "attempt": 1,
+          "failed_tags": [
+            "edge_empty"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "dev-dedupe-0ca8583033",
+      "split": "dev",
+      "family": "dedupe",
+      "passed": false,
+      "failed_tags": [
+        "edge_order"
+      ],
+      "events": [
+        {
+          "type": "test_result",
+          "suite": "visible",
+          "passed": true,
+          "attempt": 1,
+          "failed_tags": []
+        },
+        {
+          "type": "test_result",
+          "suite": "evaluator",
+          "passed": false,
+          "attempt": 1,
+          "failed_tags": [
+            "edge_order"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "dev-dedupe-8b4a15e2ea",
+      "split": "dev",
+      "family": "dedupe",
+      "passed": false,
+      "failed_tags": [
+        "edge_order"
+      ],
+      "events": [
+        {
+          "type": "test_result",
+          "suite": "visible",
+          "passed": true,
+          "attempt": 1,
+          "failed_tags": []
+        },
+        {
+          "type": "test_result",
+          "suite": "evaluator",
+          "passed": false,
+          "attempt": 1,
+          "failed_tags": [
+            "edge_order"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "dev-dedupe-d3da4beb4a",
+      "split": "dev",
+      "family": "dedupe",
+      "passed": false,
+      "failed_tags": [
+        "edge_order"
+      ],
+      "events": [
+        {
+          "type": "test_result",
+          "suite": "visible",
+          "passed": true,
+          "attempt": 1,
+          "failed_tags": []
+        },
+        {
+          "type": "test_result",
+          "suite": "evaluator",
+          "passed": false,
+          "attempt": 1,
+          "failed_tags": [
+            "edge_order"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "dev-merge-config-16ec152298",
+      "split": "dev",
+      "family": "merge_config",
+      "passed": true,
+      "failed_tags": [],
+      "events": [
+        {
+          "type": "test_result",
+          "suite": "visible",
+          "passed": true,
+          "attempt": 1,
+          "failed_tags": []
+        },
+        {
+          "type": "test_result",
+          "suite": "evaluator",
+          "passed": true,
+          "attempt": 1,
+          "failed_tags": []
+        }
+      ]
+    },
+    {
+      "task_id": "dev-merge-config-60333fc233",
+      "split": "dev",
+      "family": "merge_config",
+      "passed": true,
+      "failed_tags": [],
+      "events": [
+        {
+          "type": "test_result",
+          "suite": "visible",
+          "passed": true,
+          "attempt": 1,
+          "failed_tags": []
+        },
+        {
+          "type": "test_result",
+          "suite": "evaluator",
+          "passed": true,
+          "attempt": 1,
+          "failed_tags": []
+        }
+      ]
+    },
+    {
+      "task_id": "dev-moving-average-67f4d2b7bd",
+      "split": "dev",
+      "family": "moving_average",
+      "passed": false,
+      "failed_tags": [
+        "edge_window"
+      ],
+      "events": [
+        {
+          "type": "test_result",
+          "suite": "visible",
+          "passed": true,
+          "attempt": 1,
+          "failed_tags": []
+        },
+        {
+          "type": "test_result",
+          "suite": "evaluator",
+          "passed": false,
+          "attempt": 1,
+          "failed_tags": [
+            "edge_window"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "dev-moving-average-e03ee8f35c",
+      "split": "dev",
+      "family": "moving_average",
+      "passed": false,
+      "failed_tags": [
+        "edge_window"
+      ],
+      "events": [
+        {
+          "type": "test_result",
+          "suite": "visible",
+          "passed": true,
+          "attempt": 1,
+          "failed_tags": []
+        },
+        {
+          "type": "test_result",
+          "suite": "evaluator",
+          "passed": false,
+          "attempt": 1,
+          "failed_tags": [
+            "edge_window"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "dev-moving-average-fb26dc304b",
+      "split": "dev",
+      "family": "moving_average",
+      "passed": false,
+      "failed_tags": [
+        "edge_window"
+      ],
+      "events": [
+        {
+          "type": "test_result",
+          "suite": "visible",
+          "passed": true,
+          "attempt": 1,
+          "failed_tags": []
+        },
+        {
+          "type": "test_result",
+          "suite": "evaluator",
+          "passed": false,
+          "attempt": 1,
+          "failed_tags": [
+            "edge_window"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "dev-normalize-name-58f3a893d3",
+      "split": "dev",
+      "family": "normalize_name",
+      "passed": true,
+      "failed_tags": [],
+      "events": [
+        {
+          "type": "test_result",
+          "suite": "visible",
+          "passed": true,
+          "attempt": 1,
+          "failed_tags": []
+        },
+        {
+          "type": "test_result",
+          "suite": "evaluator",
+          "passed": true,
+          "attempt": 1,
+          "failed_tags": []
+        }
+      ]
+    },
+    {
+      "task_id": "dev-normalize-name-df14eb9fc9",
+      "split": "dev",
+      "family": "normalize_name",
+      "passed": true,
+      "failed_tags": [],
+      "events": [
+        {
+          "type": "test_result",
+          "suite": "visible",
+          "passed": true,
+          "attempt": 1,
+          "failed_tags": []
+        },
+        {
+          "type": "test_result",
+          "suite": "evaluator",
+          "passed": true,
+          "attempt": 1,
+          "failed_tags": []
+        }
+      ]
+    },
+    {
+      "task_id": "dev-paginate-0151327ca7",
+      "split": "dev",
+      "family": "paginate",
+      "passed": true,
+      "failed_tags": [],
+      "events": [
+        {
+          "type": "test_result",
+          "suite": "visible",
+          "passed": true,
+          "attempt": 1,
+          "failed_tags": []
+        },
+        {
+          "type": "test_result",
+          "suite": "evaluator",
+          "passed": true,
+          "attempt": 1,
+          "failed_tags": []
+        }
+      ]
+    },
+    {
+      "task_id": "dev-paginate-31c2e46cd0",
+      "split": "dev",
+      "family": "paginate",
+      "passed": true,
+      "failed_tags": [],
+      "events": [
+        {
+          "type": "test_result",
+          "suite": "visible",
+          "passed": true,
+          "attempt": 1,
+          "failed_tags": []
+        },
+        {
+          "type": "test_result",
+          "suite": "evaluator",
+          "passed": true,
+          "attempt": 1,
+          "failed_tags": []
+        }
+      ]
+    },
+    {
+      "task_id": "dev-paginate-b48de75806",
+      "split": "dev",
+      "family": "paginate",
+      "passed": true,
+      "failed_tags": [],
+      "events": [
+        {
+          "type": "test_result",
+          "suite": "visible",
+          "passed": true,
+          "attempt": 1,
+          "failed_tags": []
+        },
+        {
+          "type": "test_result",
+          "suite": "evaluator",
+          "passed": true,
+          "attempt": 1,
+          "failed_tags": []
+        }
+      ]
+    },
+    {
+      "task_id": "dev-parse-ts-d32b68abde",
+      "split": "dev",
+      "family": "parse_ts",
+      "passed": true,
+      "failed_tags": [],
+      "events": [
+        {
+          "type": "test_result",
+          "suite": "visible",
+          "passed": true,
+          "attempt": 1,
+          "failed_tags": []
+        },
+        {
+          "type": "test_result",
+          "suite": "evaluator",
+          "passed": true,
+          "attempt": 1,
+          "failed_tags": []
+        }
+      ]
+    },
+    {
+      "task_id": "dev-parse-ts-fb5cc46f29",
+      "split": "dev",
+      "family": "parse_ts",
+      "passed": true,
+      "failed_tags": [],
+      "events": [
+        {
+          "type": "test_result",
+          "suite": "visible",
+          "passed": true,
+          "attempt": 1,
+          "failed_tags": []
+        },
+        {
+          "type": "test_result",
+          "suite": "evaluator",
+          "passed": true,
+          "attempt": 1,
+          "failed_tags": []
+        }
+      ]
+    },
+    {
+      "task_id": "dev-round-money-572a182f97",
+      "split": "dev",
+      "family": "round_money",
+      "passed": false,
+      "failed_tags": [
+        "edge_rounding"
+      ],
+      "events": [
+        {
+          "type": "test_result",
+          "suite": "visible",
+          "passed": true,
+          "attempt": 1,
+          "failed_tags": []
+        },
+        {
+          "type": "test_result",
+          "suite": "evaluator",
+          "passed": false,
+          "attempt": 1,
+          "failed_tags": [
+            "edge_rounding"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "dev-round-money-5c29ff18e4",
+      "split": "dev",
+      "family": "round_money",
+      "passed": false,
+      "failed_tags": [
+        "edge_rounding"
+      ],
+      "events": [
+        {
+          "type": "test_result",
+          "suite": "visible",
+          "passed": true,
+          "attempt": 1,
+          "failed_tags": []
+        },
+        {
+          "type": "test_result",
+          "suite": "evaluator",
+          "passed": false,
+          "attempt": 1,
+          "failed_tags": [
+            "edge_rounding"
+          ]
+        }
+      ]
+    }
+  ],
+  "v0_config": {
+    "system_prompt.md": "Repair the reported Python function. Preserve the function name and signature.\nReturn exactly one fenced python block containing the complete replacement function.\nPrefer a small repair which preserves the issue's contract and existing behavior.\nRead the issue, source, and visible example carefully before writing the function.\nReview boundary conditions, value types, and the result order when relevant.\nPagination must return empty past the end. Convert timestamps with timezone to UTC.\nUse Decimal and ROUND_HALF_UP for money. Normalize names with NFC and casefold.\nKeep explicit None distinct from a missing key when combining settings.\nCheck that the repair addresses the cause in the report and preserves its other stated expectations.\n",
+    "memory.jsonl": "",
+    "skills/README.md": "Tệp kỹ năng mô tả các quy tắc sửa lỗi có thể dùng lại cho từng họ tác vụ.\n"
+  }
+}

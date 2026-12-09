@@ -3,10 +3,8 @@
 ## S3 — DSPy/GEPA: EXECUTED, REJECTED
 Live free-model dev optimization completed;22 actual metric callbacks. GEPA retained v0; a real diagnostic mutation passed guard/lock but was REJECTED by paired mock gate. Account usage0USD. See S3_REPORT.md and results/s3_gepa.json for qualifications; no live improvement is claimed.
 
-## S4 — Claude Code: BLOCKED, NOT RUN
-The user confirmed no Claude Code access is available. No Claude subprocess or measurement was made; no S4 points are claimed.
-
-To complete: authenticate Claude Code locally, use a separate workspace, prepare sanitized dev cluster cards and v0 configuration only, and invoke `claude -p` to obtain one relative diff. Do not expose val/evaluator/budget/threshold content. Apply to a fresh snapshot, run guard, lock and paired gate. Save actual input summary, diff, decision and rationale in results/s4_claude_code.md. Never place credentials in Git.
+## S4 — Claude Code CLI: EXECUTED, REJECTED
+Official CLI2.1.337 used nvidia/nemotron-3.5-lightning:free through OpenRouter. The unedited diff passed guard/lock; paired mock gate rejected (20/40→21/40, gain1<4). Actual provider-account usage stayed0USD. CLI cost estimate uses unknown pricing; both counters and the non-Anthropic-backend limitation are disclosed in results/s4_claude_code.md.
 
 ## Core independent review
 Three reproducible cases were found by a separate reviewer and then blocked: an extra __pycache__/extra.py bypassing the surface check; base64 JSON val_output inside a memory note; blank run_id and non-string call IDs. Supplied guard/gate tests passed after fixes. No PREREG, candidate or recorded trace was changed.
@@ -41,7 +39,7 @@ After reviewing this branch, merge it into main with an ordinary merge or fast-f
 | S1 | Primary drift 4/6 before TTL vs 3/6 after; transfer test 3/6 vs 2/6. Both include real flips; neither establishes a TTL benefit. |
 | S2 | Val 21,18,28,23,27 /40; search3 selected, val_b 12/20; simulation mean_best=0.69013 at true_rate=0.60 |
 | S3 | Executed via free OpenRouter;22 actual metric callbacks; diagnostic mutation rejected by independent mock gate;0USD |
-| S4 | BLOCKED, no Claude Code access; not run |
+| S4 | Claude Code CLI via NVIDIA :free/OpenRouter executed; guard PASS; mock gate REJECT; provider0USD; backend grading interpretation disclosed |
 | S5 | Docker and subprocess both pass, no error/timeout, match=true; compose down completed |
 | S6 | Three independent mock workspaces, each 30/40; pass@3=pass^3=0.75; weekly alerts 3,4 |
 

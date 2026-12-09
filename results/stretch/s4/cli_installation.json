@@ -1,0 +1,7 @@
+{
+  "npm_package": "@anthropic-ai/claude-code",
+  "version": "2.1.337",
+  "platform_package": "@anthropic-ai/claude-code-win32-x64",
+  "binary_sha256": "22c67de30d21ccd540329b9c81d045f023338be79ebfbce700be8656bae44a9a",
+  "version_output": "2.1.337 (Claude Code)"
+}

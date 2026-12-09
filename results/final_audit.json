@@ -27,8 +27,17 @@
     "limitation": "No optimizer improvement; mock paired gate only; detailed limitations disclosed."
   },
   "S4": {
-    "status": "NOT_RUN",
-    "limitation": "No Claude Code access; no points claimed."
+    "status": "EXECUTED",
+    "evidence_consistent": true,
+    "cli_version": "2.1.337",
+    "model": "nvidia/nemotron-3.5-lightning:free",
+    "decision": "REJECT",
+    "provider_observed_cost_usd": 0,
+    "limitation": [
+      "Claude Code CLI ran with an NVIDIA model via OpenRouter, not an Anthropic Claude model. Instructor determines whether this backend meets the intended S4 interpretation.",
+      "The local paired mock gate does not demonstrate live model improvement.",
+      "The CLI reports an unknown-basis price estimate; OpenRouter account usage stayed0USD. Both are preserved without treating the CLI estimate as an invoice."
+    ]
   },
   "S5": {
     "evidence_consistent": true,
@@ -67,5 +76,9 @@
       "results/llm_usage.jsonl"
     ],
     "explanation": "Git normalized prior working-tree CRLF/mixed line endings to LF at checkout. The current ledger equals the original committed blob; no evidence records or committed core contents changed."
+  },
+  "s4_core_integrity": {
+    "checked_files": 175,
+    "unchanged": true
   }
 }
