@@ -1,0 +1,3 @@
+ca2897828908f338f913c1a9f1dc46d868ec68f0 S3: preregister independent experiment
+fedd211f2596eeb4657da1ff7191340294275f4b S3: lock GEPA diagnostic mutation before paired val
+e4a28c23ba11340da5beb4629847c375f0f04472 S3: record independent paired mock evaluation

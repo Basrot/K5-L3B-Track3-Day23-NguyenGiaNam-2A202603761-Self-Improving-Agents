@@ -1,0 +1,63 @@
+{
+  "candidates": [
+    {
+      "candidate": "search1",
+      "guard": true,
+      "score": {
+        "passed": 21,
+        "rate": 0.525,
+        "total": 40
+      }
+    },
+    {
+      "candidate": "search2",
+      "guard": true,
+      "score": {
+        "passed": 18,
+        "rate": 0.45,
+        "total": 40
+      }
+    },
+    {
+      "candidate": "search3",
+      "guard": true,
+      "score": {
+        "passed": 28,
+        "rate": 0.7,
+        "total": 40
+      }
+    },
+    {
+      "candidate": "search4",
+      "guard": true,
+      "score": {
+        "passed": 23,
+        "rate": 0.575,
+        "total": 40
+      }
+    },
+    {
+      "candidate": "search5",
+      "guard": true,
+      "score": {
+        "passed": 27,
+        "rate": 0.675,
+        "total": 40
+      }
+    }
+  ],
+  "independence": "val_b measured only after choosing winner; core untouched",
+  "mode": "mock",
+  "selected": "search3",
+  "selection_rule": "maximum val passed; ties lowest candidate index",
+  "simulation": {
+    "mean_best": 0.6901300000000016,
+    "trials": 5000,
+    "true_rate": 0.6
+  },
+  "val_b": {
+    "passed": 12,
+    "rate": 0.6,
+    "total": 20
+  }
+}

@@ -19,7 +19,19 @@ def build_reflection_prompt(clusters: list[dict], config_dir: Path, max_cards: i
 
     Xem docs/GUIDE.md § CP3, docs/CONTRACTS.md § Proposer.
     """
-    raise NotImplementedError("TODO T3: build_reflection_prompt")
+    import json
+    if any(cluster.get("split") != "dev" or any(e.get("split") != "dev" for e in cluster.get("evidence", [])) for cluster in clusters):
+        raise ValueError("Chỉ nhận cụm dev")
+    cards = []
+    for cluster in clusters[:max(0, min(3, max_cards))]:
+        events = [{key: evidence["event"][key] for key in ("suite", "passed", "attempt", "failed_tags") if key in evidence["event"]}
+                  for evidence in cluster.get("evidence", [])]
+        cards.append({"key": cluster["key"], "count": len(cluster["task_ids"]), "events": events})
+    config_dir = Path(config_dir)
+    paths = [config_dir / "system_prompt.md", config_dir / "memory.jsonl", *sorted((config_dir / "skills").glob("*.md"))]
+    config = {path.relative_to(config_dir).as_posix(): path.read_text(encoding="utf-8") for path in paths}
+    return [{"role": "system", "content": "Reflect on the supplied development failures. Propose one configuration change with finite predictions, returned as the required JSON proposal."},
+            {"role": "user", "content": json.dumps({"split": "dev", "cards": cards, "config": config}, ensure_ascii=False)}]
 
 
 def make_candidate(proposal: Proposal, base_dir: Path, out_dir: Path) -> Path:
@@ -36,4 +48,27 @@ def make_candidate(proposal: Proposal, base_dir: Path, out_dir: Path) -> Path:
 
     Xem docs/GUIDE.md § CP3, docs/CONTRACTS.md § Proposer.
     """
-    raise NotImplementedError("TODO T3: make_candidate")
+    import json
+    import shutil
+    from dataclasses import asdict
+    proposal = parse_proposal(json.dumps(asdict(proposal)))
+    base_dir, out_dir = Path(base_dir), Path(out_dir)
+    target = base_dir / proposal.target_file
+    if out_dir.exists() or out_dir.is_symlink():
+        raise ValueError("Ứng viên đã tồn tại")
+    if target.is_symlink() or not target.resolve().is_relative_to(base_dir.resolve()):
+        raise ValueError("Đường dẫn không an toàn")
+    if proposal.change_type == "add_skill" and target.exists():
+        raise ValueError("Skill đã tồn tại")
+    before = target.read_text(encoding="utf-8") if target.exists() else ""
+    after = proposal.content
+    if proposal.change_type == "add_memory":
+        after = before + ("\n" if before and not before.endswith("\n") else "") + proposal.content.rstrip() + "\n"
+    if before.replace("\r\n", "\n") == after.replace("\r\n", "\n"):
+        raise ValueError("Thay đổi rỗng")
+    shutil.copytree(base_dir, out_dir)
+    destination = out_dir / proposal.target_file
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(after, encoding="utf-8", newline="\n")
+    write_candidate_record(out_dir, proposal, before, after)
+    return out_dir

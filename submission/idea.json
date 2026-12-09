@@ -1,0 +1,11 @@
+{
+  "target_cluster": "chunk:edge_empty",
+  "hypothesis": "Reported-case fixes omit boundary checks explicitly required in the dev issue contracts.",
+  "lesson": "For batching, reject empty input and nonpositive sizes while preserving final partial batches. For rolling means, reject nonpositive windows and windows longer than the input, including empty input. For deduplication, retain first occurrences in encounter order, handle list-valued items, support reversing the result, and remove the configured sentinel.",
+  "evidence_task_ids": [
+    "dev-chunk-50ce085b3a",
+    "dev-chunk-5a0b7d48d0"
+  ],
+  "predicted_delta_pp": 15,
+  "predicted_token_change_pct": 12
+}

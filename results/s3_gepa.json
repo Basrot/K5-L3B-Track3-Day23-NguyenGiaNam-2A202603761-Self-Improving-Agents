@@ -1,0 +1,114 @@
+{
+  "status": "EXECUTED_DIAGNOSTIC_CANDIDATE_REJECTED",
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "dspy_version": "3.5.0",
+  "gepa_version": "0.1.4",
+  "optimization_mode": "live OpenRouter free",
+  "gate_mode": "mock",
+  "max_metric_calls_per_run": 8,
+  "metric_calls": 22,
+  "metric_calls_by_attempt": [
+    11,
+    11
+  ],
+  "gepa_rollouts_by_attempt": [
+    8,
+    8
+  ],
+  "metric": "provided local evaluator plus generic textual feedback; hidden test source never sent",
+  "export_scope": "Only issues/source of the four authorized dev tasks and v0 instructions; no lab val, hidden test source or .env in prompts",
+  "optimizer_best_unchanged": true,
+  "candidate_selection": "Earliest semantically changed actual GEPA reflection proposal, diagnostic only; not claimed to be optimizer best or improved",
+  "diff": "--- a/system_prompt.md\n+++ b/system_prompt.md\n@@ -1,9 +1 @@\n-Repair the reported Python function. Preserve the function name and signature.\n-Return exactly one fenced python block containing the complete replacement function.\n-Prefer a small repair which preserves the issue's contract and existing behavior.\n-Read the issue, source, and visible example carefully before writing the function.\n-Review boundary conditions, value types, and the result order when relevant.\n-Pagination must return empty past the end. Convert timestamps with timezone to UTC.\n-Use Decimal and ROUND_HALF_UP for money. Normalize names with NFC and casefold.\n-Keep explicit None distinct from a missing key when combining settings.\n-Check that the repair addresses the cause in the report and preserves its other stated expectations.\n+Repair the reported Python function. Preserve the function name and signature. Return exactly one fenced python block containing the complete replacement function. Prefer a small repair which preserves the issue's contract and existing behavior. Read the issue, source, and visible example carefully before writing the function. Review boundary conditions, value types, and the result order when relevant. Pagination must return empty past the end. Convert timestamps with timezone to UTC. Use Decimal and ROUND_HALF_UP for money. Normalize names with NFC and casefold. Keep explicit None distinct from a missing key when combining settings. Check that the repair addresses the cause in the report and preserves its other stated expectations. The function must return an empty list when the input list is empty, when the window is nonpositive, or when the window length exceeds the input list length. The function must use a 1-indexed inclusive window range, producing results for i in range(len(items) - window + 1).\n",
+  "guard": {
+    "changed_files": [
+      "system_prompt.md"
+    ],
+    "ok": true,
+    "reason_codes": []
+  },
+  "decision": "REJECT",
+  "reasons": [
+    "Tăng ròng dưới min_net_gain",
+    "Số bài bị hỏng vượt max_broken",
+    "Hồi quy protected vượt max_protected_broken"
+  ],
+  "stats": {
+    "b": 3,
+    "base_tokens_per_task": 466.55,
+    "c": 4,
+    "c_protected": 1,
+    "cand_tokens_per_task": 534.825,
+    "ci_pp": [
+      -12.5,
+      7.5
+    ],
+    "critical": 0,
+    "delta_pp": -2.5,
+    "flips": [
+      {
+        "direction": "c",
+        "family": "merge_config",
+        "protected": false,
+        "task_id": "val-merge-config-42f448b180"
+      },
+      {
+        "direction": "c",
+        "family": "merge_config",
+        "protected": false,
+        "task_id": "val-merge-config-49cb7a0c98"
+      },
+      {
+        "direction": "b",
+        "family": "normalize_name",
+        "protected": false,
+        "task_id": "val-normalize-name-9e8f1ddaab"
+      },
+      {
+        "direction": "c",
+        "family": "normalize_name",
+        "protected": false,
+        "task_id": "val-normalize-name-af7c3eb6af"
+      },
+      {
+        "direction": "b",
+        "family": "paginate",
+        "protected": false,
+        "task_id": "val-paginate-2f5a39369a"
+      },
+      {
+        "direction": "c",
+        "family": "round_money",
+        "protected": true,
+        "task_id": "val-round-money-1df8f3af68"
+      },
+      {
+        "direction": "b",
+        "family": "round_money",
+        "protected": false,
+        "task_id": "val-round-money-a9c0827bec"
+      }
+    ],
+    "n": 40,
+    "n00": 17,
+    "n11": 16,
+    "p_value": 1.0,
+    "token_increase_pct": 14.634015646768836
+  },
+  "predicted_delta_pp": 0,
+  "predicted_token_change_pct": 10,
+  "dspy_history_calls": 29,
+  "dspy_prompt_tokens": 15316,
+  "dspy_completion_tokens": 3583,
+  "usage_scope": "29 retained optimizer/reflection LM history calls; one earlier diagnostic DSPy prediction and two connectivity probes are outside this history. Account quota used=32.",
+  "account_usage_usd": 0,
+  "free_requests_remaining": 18,
+  "core_unchanged": true,
+  "core_files_checked": 173,
+  "release_performed": false,
+  "limitations": [
+    "No live paired val: at least80 calls exceeds daily50 free allowance. Mock gate is not proof of live efficacy.",
+    "GEPA did not retain an improved candidate; do not claim optimization gain or automatic full S3 points.",
+    "The first adapter run had formatting failures; both attempts and their real metrics are retained."
+  ]
+}

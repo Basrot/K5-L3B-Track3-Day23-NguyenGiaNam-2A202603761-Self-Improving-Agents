@@ -1,0 +1,96 @@
+{
+  "additional_transfer_experiment": {
+    "conditions": [
+      {
+        "clock": "2026-11-02T00:00:00Z",
+        "expired": false,
+        "score": {
+          "passed": 3,
+          "rate": 0.5,
+          "total": 6
+        }
+      },
+      {
+        "clock": "2026-12-09T00:00:00Z",
+        "expired": true,
+        "score": {
+          "passed": 2,
+          "rate": 0.3333333333333333,
+          "total": 6
+        }
+      }
+    ],
+    "design": "Old lessons derived from dev contracts, transferred by exact family match to drift. Both active and expired conditions measured; no candidate rewritten after results.",
+    "flips": [
+      {
+        "after": false,
+        "before": true,
+        "family": "dedupe",
+        "task_id": "drift-dedupe-fb6292ac25"
+      }
+    ],
+    "memories": [
+      {
+        "created_at": "2026-11-01T00:00:00Z",
+        "family": "chunk",
+        "lesson": "For batching, reject empty input and nonpositive sizes.",
+        "ttl": 604800
+      },
+      {
+        "created_at": "2026-11-01T00:00:00Z",
+        "family": "moving_average",
+        "lesson": "For rolling means, reject empty input and windows longer than the input.",
+        "ttl": 604800
+      },
+      {
+        "created_at": "2026-11-01T00:00:00Z",
+        "family": "dedupe",
+        "lesson": "For deduplication, retain the first occurrence of each item in encounter order and reverse output only when requested.",
+        "ttl": 604800
+      }
+    ]
+  },
+  "conditions": [
+    {
+      "clock": "2026-11-02T00:00:00Z",
+      "memory_selected_before_family_filter": [
+        {
+          "created_at": "2026-11-01T00:00:00Z",
+          "family": "chunk",
+          "lesson": "For empty input, return an empty list rather than raising an exception.",
+          "ttl": 604800
+        }
+      ],
+      "score": {
+        "passed": 4,
+        "rate": 0.6666666666666666,
+        "total": 6
+      }
+    },
+    {
+      "clock": "2026-12-09T00:00:00Z",
+      "memory_selected_before_family_filter": [],
+      "score": {
+        "passed": 3,
+        "rate": 0.5,
+        "total": 6
+      }
+    }
+  ],
+  "flips": [
+    {
+      "after": false,
+      "before": true,
+      "task_id": "drift-chunk-d6efadae18"
+    }
+  ],
+  "limitation": "Synthetic mock counterexample, not a real-model efficacy claim.",
+  "memory": {
+    "created_at": "2026-11-01T00:00:00Z",
+    "family": "chunk",
+    "lesson": "For empty input, return an empty list rather than raising an exception.",
+    "ttl": 604800
+  },
+  "mode": "mock",
+  "retrieval": "family equality AND elapsed seconds < ttl"
+}

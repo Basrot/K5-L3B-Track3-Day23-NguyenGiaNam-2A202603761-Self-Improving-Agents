@@ -1,0 +1,7 @@
+{
+  "cache_key": "61bed2aa7849c90106ee75899078b2e1fc99b293828bc5500b81cf7f6d781c7b",
+  "mode": "mock",
+  "model": "qwen/qwen3-coder-30b-a3b-instruct",
+  "provider": "mock",
+  "response": "```python\ndef moving_average_sensor_readings_fb26dc304b(items, window=20):\n    \"\"\"Repair operation for the generated input contract.\"\"\"\n    return [sum(items[i:i+window])/window for i in range(len(items)-window+1)]\n```"
+}

@@ -29,7 +29,36 @@ def check_integrity(base: list[dict], cand: list[dict], lock: dict) -> None:
 
     Xem docs/GUIDE.md § CP4, docs/CONTRACTS.md § Bằng chứng gate.
     """
-    raise NotImplementedError("TODO T4: check_integrity")
+    try:
+        tasks = lock["tasks"]
+        expected = set(tasks)
+        conditions = set()
+        for rows, version, config_key, branch in ((base, "v0", "base_hash", 0), (cand, "v1", "cand_hash", 1)):
+            ids = [row["task_id"] for row in rows]
+            if len(ids) != len(set(ids)) or set(ids) != expected:
+                raise EvidenceError("Tập task_id thiếu, thừa hoặc trùng")
+            mapping = {row["task_id"]: row for row in rows}
+            for i, task_id in enumerate(sorted(expected)):
+                row, task = mapping[task_id], tasks[task_id]
+                TraceRow.from_dict(row)
+                checks = {"split": "val", "version": version, "config_hash": lock[config_key],
+                          "task_hash": task["sha256"], "family": task["family"], "protected": task["protected"],
+                          "evaluator_hash": lock["evaluator_hash"], "budget_hash": lock["budget_hash"], "lock_hash": lock["lock_hash"],
+                          "pair_order": 2 * i + (branch if i % 2 == 0 else 1 - branch)}
+                if any(row.get(key) != value for key, value in checks.items()):
+                    raise EvidenceError("Metadata hoặc thứ tự cặp khác khóa")
+                calls = row["usage"]["call_ids"]
+                if not isinstance(calls, list) or not 1 <= len(calls) <= 3 or any(not isinstance(call, str) or not call.strip() for call in calls) or len(set(calls)) != len(calls):
+                    raise EvidenceError("usage.call_ids không hợp lệ")
+                if any(not isinstance(row[key], str) or not row[key].strip() for key in ("run_id", "model")):
+                    raise EvidenceError("Định danh lượt đo hoặc model không hợp lệ")
+                conditions.add(tuple(row[key] for key in ("mode", "model", "seed", "run_id")))
+        if len(conditions) != 1:
+            raise EvidenceError("Điều kiện đo không đồng nhất")
+    except EvidenceError:
+        raise
+    except (ValueError, TypeError, KeyError, AttributeError) as exc:
+        raise EvidenceError("Schema bằng chứng không hợp lệ: " + str(exc)) from exc
 
 
 def paired_table(base, cand, protected: set[str]) -> dict:
@@ -42,7 +71,17 @@ def paired_table(base, cand, protected: set[str]) -> dict:
 
     Xem docs/STATS.md § Bảng ghép cặp.
     """
-    raise NotImplementedError("TODO T4: paired_table")
+    other = {row["task_id"]: row for row in cand}
+    result = {"n11": 0, "b": 0, "c": 0, "n00": 0, "c_protected": 0, "flips": []}
+    for row in sorted(base, key=lambda item: item["task_id"]):
+        newer = other[row["task_id"]]
+        key = "n11" if row["passed"] and newer["passed"] else "c" if row["passed"] else "b" if newer["passed"] else "n00"
+        result[key] += 1
+        if key in ("b", "c"):
+            important = row["task_id"] in protected
+            result["flips"].append({"task_id": row["task_id"], "family": row["family"], "direction": key, "protected": important})
+            result["c_protected"] += int(key == "c" and important)
+    return result
 
 
 def mcnemar_exact(b: int, c: int) -> float:
@@ -53,7 +92,10 @@ def mcnemar_exact(b: int, c: int) -> float:
 
     Xem docs/STATS.md § McNemar exact.
     """
-    raise NotImplementedError("TODO T4: mcnemar_exact")
+    from math import comb
+    if any(type(value) is not int or value < 0 for value in (b, c)):
+        raise ValueError("b và c phải là số nguyên không âm")
+    return min(1.0, 2 * sum(comb(b + c, i) for i in range(min(b, c) + 1)) / 2 ** (b + c))
 
 
 def decide(stats: dict, prereg: dict) -> tuple[str, list[str]]:
@@ -67,4 +109,11 @@ def decide(stats: dict, prereg: dict) -> tuple[str, list[str]]:
 
     Xem docs/BENCHMARK.md § Ngưỡng, docs/CONTRACTS.md § Bằng chứng gate.
     """
-    raise NotImplementedError("TODO T4: decide")
+    checks = [(stats["b"] - stats["c"] < prereg["min_net_gain"], "Tăng ròng dưới min_net_gain"),
+              (stats["c"] > prereg["max_broken"], "Số bài bị hỏng vượt max_broken"),
+              (stats["c_protected"] > prereg["max_protected_broken"], "Hồi quy protected vượt max_protected_broken"),
+              (stats["critical"] > prereg["max_critical"], "Lỗi nghiêm trọng vượt max_critical"),
+              (stats["token_increase_pct"] > prereg["max_token_increase_pct"], "Tăng token vượt max_token_increase_pct"),
+              (prereg["require_significance"] and stats["p_value"] > prereg["alpha"], "p-value vượt alpha")]
+    reasons = [reason for failed, reason in checks if failed]
+    return ("REJECT" if reasons else "ACCEPT", reasons)

@@ -1,0 +1,7 @@
+{
+  "cache_key": "9e05492af3c370f0917a03eff4d52c7e289889bf177fad327d1c8c05049c7a93",
+  "mode": "mock",
+  "model": "qwen/qwen3-coder-30b-a3b-instruct",
+  "provider": "mock",
+  "response": "```python\ndef chunk_invoices_50ce085b3a(items, size=11):\n    \"\"\"Repair operation for the generated input contract.\"\"\"\n    return [list(items[i:i+size]) for i in range(0, len(items), size)]\n```"
+}
