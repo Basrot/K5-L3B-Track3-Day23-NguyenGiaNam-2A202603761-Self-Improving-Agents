@@ -2,7 +2,7 @@
 
 ## Core
 
-Fresh Linux suite: 74/74 passed. Public evaluator: 85/85 automatic points; no rule violations. Core gate was recomputed and matches the recorded REJECT (c=3 >2). ACTIVE=v0. All173 core files fingerprinted before S3 remain byte-for-byte unchanged. Frozen hashes and candidate/preregistration locks are valid. Report tables and narrative agree with the JSON; held-out is CHƯA ĐO. A separate reviewer found no material blocker.
+Fresh Linux suite: 74/74 passed. Public evaluator: 85/85 automatic points; no rule violations. Core gate was recomputed and matches the recorded REJECT (c=3 >2). ACTIVE=v0. All173 core files fingerprinted before S3 were byte-for-byte unchanged before the merge. After checkout, Git normalized the ledger working-tree newlines to LF; all173 committed core file blobs remain exactly identical to the reviewed baseline. Frozen hashes and candidate/preregistration locks are valid. Report tables and narrative agree with the JSON; held-out is CHƯA ĐO. A separate reviewer found no material blocker.
 
 ## Bonus
 
@@ -20,3 +20,7 @@ All bonus files are separate from the core ledger. S1/S2/S5/S6 have a nominal10-
 CP2 preregistration precedes CP3 candidate lock, which precedes the first CP4 v1-val trace commit. The user authorized a merge preserving these commits and a push to origin/main; no squash, rebase or force push is used. The actual local OpenRouter key was checked absent from every tracked file. .env and .work/s3.env are ignored and untracked. No serialized DSPy LM state was exported.
 
 Final LMS submission requires the personal fork URL and exact40-character main commit SHA provided in the handoff. No LMS submission is performed automatically.
+
+## Post-merge verification
+
+The merged main tree matches the reviewed lab branch. The full Linux suite passed again:74/74. The unchanged core ledger in the checkout equals its original committed Git blob; .gitattributes requires LF. See results/final_audit.json for the recorded distinction between working-tree raw fingerprints and committed Git content. No evidence records were edited.

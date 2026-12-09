@@ -57,5 +57,15 @@
     "rule_violations": [],
     "independent_review": "No material blockers; bonus limitations disclosed",
     "reviewed_lab_head": "102c0302ba9591068429a947862996a98fb1f8f6"
+  },
+  "post_merge": {
+    "tests_passed": 74,
+    "tracked_core_blobs_unchanged": true,
+    "baseline_commit": "102c0302ba9591068429a947862996a98fb1f8f6",
+    "checked_core_paths": 173,
+    "raw_worktree_fingerprint_changes": [
+      "results/llm_usage.jsonl"
+    ],
+    "explanation": "Git normalized prior working-tree CRLF/mixed line endings to LF at checkout. The current ledger equals the original committed blob; no evidence records or committed core contents changed."
   }
 }
