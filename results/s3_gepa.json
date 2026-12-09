@@ -1,0 +1,9 @@
+{
+  "status": "BLOCKED",
+  "reason": "User confirmed no OpenRouter access/key",
+  "metric_calls": 0,
+  "diff": null,
+  "decision": null,
+  "usage_file": null,
+  "points_claimed": 0
+}
