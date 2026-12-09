@@ -1,0 +1,61 @@
+{
+  "core": {
+    "gate_recomputed": true,
+    "decision": "REJECT",
+    "frozen_intact": true,
+    "pre_s3_files_unchanged": 173,
+    "active": "v0",
+    "secret_paths": []
+  },
+  "S1": {
+    "evidence_consistent": true,
+    "limitation": "Expiry reduced measured score; no TTL benefit claimed."
+  },
+  "S2": {
+    "evidence_consistent": true,
+    "winner": "search3",
+    "val_b": {
+      "passed": 12,
+      "rate": 0.6,
+      "total": 20
+    }
+  },
+  "S3": {
+    "evidence_consistent": true,
+    "metric_calls": 22,
+    "diagnostic_gate": "REJECT",
+    "limitation": "No optimizer improvement; mock paired gate only; detailed limitations disclosed."
+  },
+  "S4": {
+    "status": "NOT_RUN",
+    "limitation": "No Claude Code access; no points claimed."
+  },
+  "S5": {
+    "evidence_consistent": true,
+    "match": true
+  },
+  "S6": {
+    "evidence_consistent": true,
+    "pass_at_k": 0.75,
+    "pass_all_k": 0.75,
+    "limitation": "Deterministic mock; no live reliability claim."
+  },
+  "history": {
+    "prereg_before_candidate_before_val": true,
+    "cp2": "cb4b2ead45353278b066fc669bf362593ce0439a",
+    "cp3": "b12bd12ad1f844af2eb7808f4e6ebb46bc7a7cd6",
+    "cp4": "ee2d4b16fc1e6456ac1af8b019b9c1a511f230b6"
+  },
+  "credentials": {
+    "actual_key_absent_from_tracked_files": true,
+    "ignored_files_not_tracked": true
+  },
+  "verification": {
+    "tests_passed": 74,
+    "public_d_points": 85,
+    "public_d_max": 85,
+    "rule_violations": [],
+    "independent_review": "No material blockers; bonus limitations disclosed",
+    "reviewed_lab_head": "102c0302ba9591068429a947862996a98fb1f8f6"
+  }
+}

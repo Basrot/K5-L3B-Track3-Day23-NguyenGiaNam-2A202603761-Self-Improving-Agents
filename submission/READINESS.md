@@ -30,7 +30,7 @@ docker exec lab23-core python evaluate.py
 
 The container mounts this checkout at /lab. Do not rerun propose/val or change PREREG/candidate to improve the core score. Read-only gate rechecks are safe. Bonus evidence is under results/stretch, with independent usage ledgers. The source for repeatable experiments is embedded in STRETCH_METHODS.md; copy it to an ignored .work script to run. A new stretch run requires fresh workspace names because overwriting experiments is refused.
 
-After reviewing this branch, merge it into main with an ordinary merge or fast-forward that preserves CP history. Do not squash CP2/CP3/CP4, rewrite their history, or submit only a copied final file tree. Push the branch/main to the personal fork and use the exact final 40-character SHA for LMS. This work does not push, merge or submit on behalf of the learner.
+After reviewing this branch, merge it into main with an ordinary merge or fast-forward that preserves CP history. Do not squash CP2/CP3/CP4, rewrite their history, or submit only a copied final file tree. Push the branch/main to the personal fork and use the exact final 40-character SHA for LMS. On the initial handoff this branch was kept separate. The user subsequently authorized a final audit, a history-preserving merge into main and a push to the personal GitHub fork; LMS submission remains the learner’s step. See FINAL_CHECK.md.
 
 ## Measured completion record
 
